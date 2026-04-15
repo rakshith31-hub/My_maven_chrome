@@ -7,7 +7,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'master', url: 'https://github.com/rakshith31_hub/My_maven_chrome.git'
+                git branch: 'master', url: 'https://github.com/rakshith31-hub/My_maven_chrome.git'
             }
         }
 
