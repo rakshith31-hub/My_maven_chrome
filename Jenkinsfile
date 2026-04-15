@@ -1,44 +1,36 @@
 pipeline {
-    agent any  // Use any available agent
+    agent any
 
     tools {
-        maven 'Maven'  // Ensure this matches the name configured in Jenkins
+        maven 'Maven'
     }
+
     stages {
+
         stage('Checkout') {
             steps {
-                git branch: 'master', url: 'https://github.com/rakshith31-hub/My_maven_chrome.git'
+                git branch: 'master',
+                    url: 'https://github.com/rakshith31-hub/My_maven_chrome.git',
+                    credentialsId: '7f7f77eb-d01b-4d86-b22d-cdef8b45ff84'
             }
         }
 
-        stage('Build') {
+        stage('Build & Test') {
             steps {
-                sh 'mvn clean package'  // Run Maven build
+                sh 'mvn clean install'
             }
         }
 
-        stage('Test') {
-            steps {
-                sh 'mvn test'  // Run unit tests
-            }
-        }
-
-        
-        
-       
         stage('Run Application') {
             steps {
-                // Start the JAR application
-                sh 'java -jar target/MyMavenSeleniumApp01-1.0-SNAPSHOT.jar '
+                sh 'java -jar target/*.jar'
             }
         }
-
-        
     }
 
     post {
         success {
-            echo 'Build and deployment successful!'
+            echo 'Build and execution successful!'
         }
         failure {
             echo 'Build failed!'
